@@ -81,7 +81,7 @@ print('Index is ready!!')
 print("\n Creating embeddings and uploading to Pinecone.....")
 
 embeddings = NVIDIAEmbeddings(
-    model= "nvidia/nemotron-3-embed-1b",
+    model= "nvidia/nemotron-3.5-embed-1b",
     trucate='END'
 )
 
