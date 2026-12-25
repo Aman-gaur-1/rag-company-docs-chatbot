@@ -456,7 +456,7 @@ html, body, .stApp {{
 @st.cache_resource(show_spinner=False)
 def load_rag():
     embeddings = NVIDIAEmbeddings(
-        model="nvidia/nemotron-3-embed-1b",
+        model="nvidia/nemotron-3.5-embed-1b",
         truncate="END",
     )
     vectorstore = PineconeVectorStore(
