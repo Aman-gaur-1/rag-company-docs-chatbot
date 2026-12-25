@@ -16,7 +16,7 @@ from langchain_pinecone import PineconeVectorStore
 from openai import embeddings, vector_stores
 from pinecone import Pinecone, ServerlessSpec
 from pathlib import Path
-
+from langchain_pinecone import PineconeEmbeddings
 
 os.environ["NVIDIA_API_KEY"] = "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"
 os.environ["PINECONE_API_KEY"] = "pcsk_3kLLLK_BnazGa3jHgiU7ybV7Pi34kkK9QsMqQbk4ejGCfA8aZ1AcqwqvdkC4oBT8tyHcfo"
@@ -65,7 +65,7 @@ if INDEX_NAME in existing_indexs:
 
 pc.create_index(
     name=INDEX_NAME,
-    dimension=2048,
+    dimension=1024,
     metric='cosine',
     spec=ServerlessSpec(cloud='aws',region='us-east-1'),
 )
@@ -80,9 +80,8 @@ print('Index is ready!!')
 
 print("\n Creating embeddings and uploading to Pinecone.....")
 
-embeddings = NVIDIAEmbeddings(
-    model= "nvidia/nemotron-3.5-embed-1b",
-    truncate='END'
+embeddings = PineconeEmbeddings(
+    model="multilingual-e5-large"
 )
 
 

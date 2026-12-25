@@ -12,7 +12,7 @@ import os
 from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from langchain_groq import ChatGroq
-
+from langchain_pinecone import PineconeEmbeddings
 
 
 os.environ["NVIDIA_API_KEY"] = ""
@@ -23,9 +23,8 @@ INDEX_NAME = "rag-index"
 TOP_K = 3
 
 
-embeddings = NVIDIAEmbeddings(
-    model="nvidia/nemotron-3.5-embed-1b",
-    truncate="END",
+embeddings = PineconeEmbeddings(
+    model="multilingual-e5-large"
 )
 
 vectorstore = PineconeVectorStore(

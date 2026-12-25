@@ -11,16 +11,15 @@ Needs: step3 must be run first (creates the Pinecone index)
 import os
 from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
 from langchain_pinecone import PineconeVectorStore
-
+from langchain_pinecone import PineconeEmbeddings
 
 os.environ["NVIDIA_API_KEY"] = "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"
 os.environ["PINECONE_API_KEY"] = "pcsk_3kLLLK_BnazGa3jHgiU7ybV7Pi34kkK9QsMqQbk4ejGCfA8aZ1AcqwqvdkC4oBT8tyHcfo"
 
 INDEX_NAME = "rag-index"
 
-embeddings = NVIDIAEmbeddings(
-    model= "nvidia/nemotron-3.5-embed-1b",
-    truncate='END'
+embeddings = PineconeEmbeddings(
+    model="multilingual-e5-large"
 )
 
 
