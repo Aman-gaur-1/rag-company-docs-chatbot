@@ -24,7 +24,7 @@ TOP_K = 3
 
 
 embeddings = NVIDIAEmbeddings(
-    model="nvidia/nemotron-3-embed-1b",
+    model="nvidia/nemotron-3.5-embed-1b",
     truncate="END",
 )
 

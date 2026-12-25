@@ -19,8 +19,8 @@ os.environ["PINECONE_API_KEY"] = "pcsk_3kLLLK_BnazGa3jHgiU7ybV7Pi34kkK9QsMqQbk4e
 INDEX_NAME = "rag-index"
 
 embeddings = NVIDIAEmbeddings(
-    model= "nvidia/nemotron-3-embed-1b",
-    trucate='END'
+    model= "nvidia/nemotron-3.5-embed-1b",
+    truncate='END'
 )
 
 
