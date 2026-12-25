@@ -20,7 +20,7 @@ INDEX_NAME = "rag-index"
 
 embeddings = NVIDIAEmbeddings(
     model= "nvidia/nemotron-3.5-embed-1b",
-    trucate='END'
+    truncate='END'
 )
 
 
